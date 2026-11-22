@@ -34,6 +34,7 @@ const Day = enum {
     @"1",
     @"2",
     @"3",
+    @"4",
 };
 
 fn lastValue(comptime E: type) E {
