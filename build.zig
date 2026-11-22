@@ -33,6 +33,7 @@ const Year = enum {
 const Day = enum {
     @"1",
     @"2",
+    @"3",
 };
 
 fn lastValue(comptime E: type) E {
