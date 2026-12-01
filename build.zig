@@ -28,6 +28,7 @@ fn downloadFile(
 
 const Year = enum {
     @"2015",
+    @"2026",
 };
 
 const Day = enum {
