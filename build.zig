@@ -70,7 +70,7 @@ pub fn build(b: *std.Build) void {
     });
 
     const exe = b.addExecutable(.{
-        .name = "aoc",
+        .name = b.fmt("aoc_y{s}_d{s:0>2}", .{ year_str, day_str }),
         .root_module = b.createModule(.{
             .root_source_file = b.path(exe_root_file),
             .target = target,
@@ -80,6 +80,7 @@ pub fn build(b: *std.Build) void {
             },
         }),
     });
+    b.installArtifact(exe);
 
     const url = b.fmt("https://adventofcode.com/{s}/day/{s}/input", .{
         year_str,
@@ -87,6 +88,12 @@ pub fn build(b: *std.Build) void {
     });
 
     const input = downloadFile(b, url, "input.txt", session);
+    const install_input = b.addInstallFileWithDir(
+        input,
+        .{ .custom = "inputs" },
+        b.fmt("input_y{s}_d{s:0>2}.txt", .{ year_str, day_str }),
+    );
+    b.getInstallStep().dependOn(&install_input.step);
 
     const run_step = b.step("run", "Run the app");
 
